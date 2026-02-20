@@ -308,18 +308,18 @@
   --ipqc-glow: rgba(5, 150, 105, 0.6);
 }
 
-.theme-rose {
-  --ipqc-primary: #e11d48;
-  --ipqc-primary-light: #fb7185;
-  --ipqc-primary-dark: #be123c;
-  --ipqc-secondary: #7c3aed;
-  --ipqc-accent: #ffe4e6;
-  --ipqc-ribbon-bg: linear-gradient(135deg, #881337 0%, #e11d48 40%, #7c3aed 100%);
-  --ipqc-menu-bg: #fff1f2;
-  --ipqc-card-bg: #fffafa;
-  --ipqc-text-primary: #881337;
-  --ipqc-text-secondary: #e11d48;
-  --ipqc-glow: rgba(225, 29, 72, 0.6);
+.theme-dark {
+  --ipqc-primary: #a78bfa;
+  --ipqc-primary-light: #c4b5fd;
+  --ipqc-primary-dark: #7c3aed;
+  --ipqc-secondary: #60a5fa;
+  --ipqc-accent: #1e1b4b;
+  --ipqc-ribbon-bg: linear-gradient(135deg, #0f0a1e 0%, #1a1035 40%, #2d1f5e 70%, #1a2a4e 100%);
+  --ipqc-menu-bg: #0f0c1e;
+  --ipqc-card-bg: #16122a;
+  --ipqc-text-primary: #e9e4ff;
+  --ipqc-text-secondary: #a78bfa;
+  --ipqc-glow: rgba(167, 139, 250, 0.6);
 }
 
 /* Glow pulse animation */
@@ -414,8 +414,8 @@ nextjs-portal {
 /* Menu nav bar */
 .ipqc-nav-bar {
   background: var(--ipqc-menu-bg);
-  border-bottom: 2px solid rgba(124, 111, 205, 0.15);
-  box-shadow: 0 4px 15px rgba(124, 111, 205, 0.1);
+  border-bottom: 2px solid rgba(var(--ipqc-primary), 0.15);
+  box-shadow: 0 4px 15px var(--ipqc-glow, rgba(124, 111, 205, 0.1));
 }
 
 /* Tooltip style popup */
