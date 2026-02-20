@@ -1,3 +1,6 @@
 2026-02-20T04:09:59.644Z [console][warn] Image with src "https://3000-9dfec0ff-07a4-432e-b7f3-7051d97cc56e.orchids.cloud/vercel.svg" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
 2026-02-20T04:10:15.959Z [console][warn] THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
 2026-02-20T04:10:16.130Z [console][warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead.
+2026-02-20T04:09:59.644Z [console][warn] Image with src "https://3000-9dfec0ff-07a4-432e-b7f3-7051d97cc56e.orchids.cloud/vercel.svg" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+2026-02-20T04:10:15.959Z [console][warn] THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+2026-02-20T04:10:16.130Z [console][warn] THREE.WebGLShadowMap: PCFSoftShadowMap has been deprecated. Using PCFShadowMap instead.
