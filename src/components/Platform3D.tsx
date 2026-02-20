@@ -510,7 +510,7 @@ function StackCubicleCard({
   onDragStart,
 }: {
   cubicle: CubicleData;
-  onDragStart: (id: string, e: React.DragEvent) => void;
+  onDragStart: (id: string, e: React.DragEvent<HTMLDivElement>) => void;
 }) {
   const statusColor = STATUS_COLORS[cubicle.status];
 
