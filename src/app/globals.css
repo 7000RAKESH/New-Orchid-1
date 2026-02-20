@@ -1,0 +1,439 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* IPQC Theme Colors - Lavender Default */
+  --ipqc-primary: #7c6fcd;
+  --ipqc-primary-light: #a89de0;
+  --ipqc-primary-dark: #5a4fb0;
+  --ipqc-secondary: #4b8db8;
+  --ipqc-accent: #e8e4f8;
+  --ipqc-ribbon-bg: linear-gradient(135deg, #3b3490 0%, #5a4fb0 40%, #7c6fcd 70%, #4b8db8 100%);
+  --ipqc-menu-bg: #f0edf9;
+  --ipqc-card-bg: #faf9fe;
+  --ipqc-platform-bg: #1a1530;
+  --ipqc-floor-color: #2a2050;
+  --ipqc-text-primary: #2d2560;
+  --ipqc-text-secondary: #5a4fb0;
+  --ipqc-glow: rgba(124, 111, 205, 0.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* ============================
+   IPQC CUSTOM STYLES
+   ============================ */
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ipqc-accent);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ipqc-primary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ipqc-primary-dark);
+}
+
+/* Ribbon / Header */
+.ipqc-ribbon {
+  background: var(--ipqc-ribbon-bg);
+  box-shadow: 0 4px 20px rgba(60, 50, 140, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+.ipqc-ribbon::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Menu Cards */
+.menu-card {
+  background: var(--ipqc-card-bg);
+  border: 1px solid rgba(124, 111, 205, 0.2);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  perspective: 600px;
+}
+.menu-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(124,111,205,0.15) 0%, rgba(75,141,184,0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.menu-card:hover::before {
+  opacity: 1;
+}
+.menu-card:hover {
+  transform: translateY(-6px) rotateX(8deg) scale(1.03);
+  box-shadow: 0 20px 40px rgba(124, 111, 205, 0.35), 0 0 0 2px rgba(124,111,205,0.3);
+}
+.menu-card:active {
+  transform: scale(0.96) translateY(2px);
+}
+
+/* Touch ripple effect */
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(124, 111, 205, 0.4);
+  transform: scale(0);
+  animation: ripple-animation 0.7s linear;
+  pointer-events: none;
+}
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Dropdown menus */
+.ipqc-dropdown {
+  background: white;
+  border: 1px solid rgba(124, 111, 205, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(60, 50, 140, 0.2), 0 4px 20px rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+  animation: dropdown-appear 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes dropdown-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dropdown-item {
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.dropdown-item:hover {
+  background: linear-gradient(135deg, rgba(124,111,205,0.12) 0%, rgba(75,141,184,0.08) 100%);
+  transform: translateX(4px);
+  padding-left: 1.25rem;
+}
+
+/* Platform Container */
+.ipqc-platform-wrapper {
+  background: radial-gradient(ellipse at center, #1e1845 0%, #0d0b1e 70%, #0a0818 100%);
+  position: relative;
+}
+
+/* Cubicle Cards in stack */
+.cubicle-stack-card {
+  background: linear-gradient(135deg, rgba(124,111,205,0.9) 0%, rgba(75,141,184,0.85) 100%);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  cursor: grab;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backdrop-filter: blur(10px);
+  user-select: none;
+}
+.cubicle-stack-card:hover {
+  transform: translateX(-8px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(124, 111, 205, 0.5);
+  border-color: rgba(255,255,255,0.4);
+}
+.cubicle-stack-card:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+/* Color theme presets */
+.theme-lavender {
+  --ipqc-primary: #7c6fcd;
+  --ipqc-primary-light: #a89de0;
+  --ipqc-primary-dark: #5a4fb0;
+  --ipqc-secondary: #4b8db8;
+  --ipqc-accent: #e8e4f8;
+  --ipqc-ribbon-bg: linear-gradient(135deg, #3b3490 0%, #5a4fb0 40%, #7c6fcd 70%, #4b8db8 100%);
+  --ipqc-menu-bg: #f0edf9;
+  --ipqc-card-bg: #faf9fe;
+  --ipqc-text-primary: #2d2560;
+  --ipqc-text-secondary: #5a4fb0;
+  --ipqc-glow: rgba(124, 111, 205, 0.6);
+}
+
+.theme-teal {
+  --ipqc-primary: #14b8a6;
+  --ipqc-primary-light: #5eead4;
+  --ipqc-primary-dark: #0f766e;
+  --ipqc-secondary: #0891b2;
+  --ipqc-accent: #ccfbf1;
+  --ipqc-ribbon-bg: linear-gradient(135deg, #0f766e 0%, #14b8a6 40%, #0891b2 100%);
+  --ipqc-menu-bg: #f0fdfa;
+  --ipqc-card-bg: #f8fffe;
+  --ipqc-text-primary: #0f4c44;
+  --ipqc-text-secondary: #0f766e;
+  --ipqc-glow: rgba(20, 184, 166, 0.6);
+}
+
+.theme-ocean {
+  --ipqc-primary: #2563eb;
+  --ipqc-primary-light: #60a5fa;
+  --ipqc-primary-dark: #1d4ed8;
+  --ipqc-secondary: #7c3aed;
+  --ipqc-accent: #dbeafe;
+  --ipqc-ribbon-bg: linear-gradient(135deg, #1e3a8a 0%, #2563eb 40%, #7c3aed 100%);
+  --ipqc-menu-bg: #eff6ff;
+  --ipqc-card-bg: #f8faff;
+  --ipqc-text-primary: #1e3a8a;
+  --ipqc-text-secondary: #2563eb;
+  --ipqc-glow: rgba(37, 99, 235, 0.6);
+}
+
+.theme-emerald {
+  --ipqc-primary: #059669;
+  --ipqc-primary-light: #34d399;
+  --ipqc-primary-dark: #047857;
+  --ipqc-secondary: #d97706;
+  --ipqc-accent: #d1fae5;
+  --ipqc-ribbon-bg: linear-gradient(135deg, #064e3b 0%, #059669 40%, #d97706 100%);
+  --ipqc-menu-bg: #f0fdf4;
+  --ipqc-card-bg: #f8fff8;
+  --ipqc-text-primary: #064e3b;
+  --ipqc-text-secondary: #059669;
+  --ipqc-glow: rgba(5, 150, 105, 0.6);
+}
+
+.theme-rose {
+  --ipqc-primary: #e11d48;
+  --ipqc-primary-light: #fb7185;
+  --ipqc-primary-dark: #be123c;
+  --ipqc-secondary: #7c3aed;
+  --ipqc-accent: #ffe4e6;
+  --ipqc-ribbon-bg: linear-gradient(135deg, #881337 0%, #e11d48 40%, #7c3aed 100%);
+  --ipqc-menu-bg: #fff1f2;
+  --ipqc-card-bg: #fffafa;
+  --ipqc-text-primary: #881337;
+  --ipqc-text-secondary: #e11d48;
+  --ipqc-glow: rgba(225, 29, 72, 0.6);
+}
+
+/* Glow pulse animation */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 10px var(--ipqc-glow); }
+  50% { box-shadow: 0 0 25px var(--ipqc-glow), 0 0 50px var(--ipqc-glow); }
+}
+
+/* Status indicators */
+.status-available { color: #22c55e; }
+.status-in-use { color: #f97316; }
+.status-not-available { color: #ef4444; }
+
+/* Floating label badge */
+.status-badge {
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.status-badge.available {
+  background: rgba(34, 197, 94, 0.15);
+  color: #16a34a;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.status-badge.in-use {
+  background: rgba(249, 115, 22, 0.15);
+  color: #ea580c;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+.status-badge.not-available {
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* 3D Platform specific */
+.platform-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}
+
+/* Smooth page transitions */
+.page-enter {
+  animation: page-enter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Color switcher panel */
+.color-switcher-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid white;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.color-switcher-btn:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.color-switcher-btn.active {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 3px white, 0 0 0 5px rgba(0,0,0,0.3);
+}
+
+/* Menu nav bar */
+.ipqc-nav-bar {
+  background: var(--ipqc-menu-bg);
+  border-bottom: 2px solid rgba(124, 111, 205, 0.15);
+  box-shadow: 0 4px 15px rgba(124, 111, 205, 0.1);
+}
+
+/* Tooltip style popup */
+.cubicle-tooltip {
+  background: rgba(15, 12, 35, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(124, 111, 205, 0.4);
+  border-radius: 16px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 30px rgba(124,111,205,0.3);
+  animation: tooltip-appear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes tooltip-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
