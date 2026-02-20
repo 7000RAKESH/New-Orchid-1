@@ -40,10 +40,10 @@ export function Ribbon() {
             style={{ marginLeft: 0 }}
           >
             <Image
-              src="/lab-iconics-logo.svg"
+              src="/logo.svg"
               alt="Lab Iconics"
-              width={180}
-              height={40}
+              width={10}
+              height={10}
               priority
               style={{
                 height: 40,
@@ -51,7 +51,8 @@ export function Ribbon() {
                 maxHeight: 40,
                 objectFit: 'contain',
                 /* White-tint all paths for dark ribbon */
-                filter: 'brightness(0) invert(1)',
+                // filter: 'brightness(0) invert(1)',
+                borderRadius:4,
               }}
             />
           </motion.div>

@@ -1,0 +1,21 @@
+<svg width="900" height="200" viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Background -->
+  <rect width="900" height="200" fill="#e9e9e9"></rect>
+
+  <!-- Left Icon Blocks -->
+  <rect x="20" y="20" width="80" height="80" fill="#f39c4a"></rect>
+  <rect x="100" y="20" width="80" height="80" fill="#8bc34a"></rect>
+  <rect x="20" y="100" width="80" height="80" fill="#6fa8b5"></rect>
+  <rect x="100" y="100" width="80" height="80" fill="#2aa3c6"></rect>
+
+  <!-- Center "L" Symbol -->
+  <rect x="60" y="60" width="80" height="80" fill="#d6d6d6"></rect>
+  <text x="85" y="115" font-family="Arial, Helvetica, sans-serif" font-size="60" fill="#5f8e9b" font-weight="bold">L</text>
+
+  <!-- Company Name -->
+  <text x="220" y="120" font-family="Arial, Helvetica, sans-serif" font-size="90" fill="#3e8c99" font-weight="600" letter-spacing="4">
+    LAB ICONICS
+  </text>
+
+</svg>
