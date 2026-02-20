@@ -738,7 +738,7 @@ export function Platform3D() {
   const nextIdRef = useRef(7);
 
   // Handle drag from stack
-  const handleStackDragStart = useCallback((id: string, e: React.DragEvent) => {
+  const handleStackDragStart = useCallback((id: string, e: React.DragEvent<HTMLDivElement>) => {
     e.dataTransfer.setData('cubicleId', id);
     setDraggingId(id);
   }, []);
