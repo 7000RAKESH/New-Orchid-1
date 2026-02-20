@@ -517,7 +517,7 @@ function StackCubicleCard({
   return (
     <motion.div
       draggable
-      onDragStart={(e) => onDragStart(cubicle.id, e)}
+      onDragStart={(e) => onDragStart(cubicle.id, e as unknown as React.DragEvent<HTMLDivElement>)}
       whileHover={{ x: -6, scale: 1.02 }}
       whileTap={{ scale: 0.97 }}
       className="cubicle-stack-card p-3 cursor-grab active:cursor-grabbing select-none"
