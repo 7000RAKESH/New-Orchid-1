@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 60" fill="none">
+  <!-- Icon grid: 2x2 colored squares with white L overlay -->
+  <!-- Top-left: orange -->
+  <rect x="2" y="2" width="24" height="24" rx="4" fill="#F4821E"/>
+  <!-- Top-right: green -->
+  <rect x="28" y="2" width="24" height="24" rx="4" fill="#6DB33F"/>
+  <!-- Bottom-left: blue (larger, behind) -->
+  <rect x="2" y="28" width="24" height="24" rx="4" fill="#3B82C4"/>
+  <!-- Bottom-right: teal -->
+  <rect x="28" y="28" width="24" height="24" rx="4" fill="#3B8D8B"/>
+  <!-- White L glyph centered over the 2x2 grid -->
+  <text x="10" y="45" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="900" fill="white" opacity="0.92">L</text>
+  <!-- "LAB ICONICS" text -->
+  <text x="62" y="36" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2E8B8B" letter-spacing="2">LAB ICONICS</text>
+</svg>
