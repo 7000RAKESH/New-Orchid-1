@@ -1,157 +1,170 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme, ThemeColor, themeConfigs } from '@/lib/theme-context';
-import { Bell, Settings, User, ChevronDown, Palette, LogOut, Search, Menu, X } from 'lucide-react';
+import { Bell, Settings, User, ChevronDown, Palette, LogOut, Search } from 'lucide-react';
 
-const themeColors: { key: ThemeColor; color: string }[] = [
-  { key: 'lavender', color: '#7c6fcd' },
-  { key: 'teal', color: '#14b8a6' },
-  { key: 'ocean', color: '#2563eb' },
-  { key: 'emerald', color: '#059669' },
-  { key: 'rose', color: '#e11d48' },
+const THEMES: { key: ThemeColor; color: string; label: string }[] = [
+  { key: 'lavender', color: '#7c6fcd', label: 'Lavender' },
+  { key: 'teal',     color: '#14b8a6', label: 'Teal'     },
+  { key: 'ocean',    color: '#2563eb', label: 'Blue'      },
+  { key: 'dark',     color: '#a78bfa', label: 'Dark'      },
 ];
 
 export function Ribbon() {
   const { theme, setTheme, themeConfig } = useTheme();
   const [showColorPicker, setShowColorPicker] = useState(false);
-  const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showUserMenu, setShowUserMenu]     = useState(false);
 
   return (
     <div
       className="ipqc-ribbon w-full"
       style={{
         background: themeConfig.ribbonGradient,
-        boxShadow: `0 4px 20px rgba(60, 50, 140, 0.4)`,
+        height: 80,
+        minHeight: 80,
+        display: 'flex',
+        alignItems: 'center',
       }}
     >
-      <div className="flex items-center justify-between px-4 py-2">
-        {/* Left: Logo + Title */}
-        <div className="flex items-center gap-3">
-          {/* Lab Iconics Logo */}
+      <div className="flex items-center justify-between w-full px-8">
+
+        {/* ── Left: Logo + title ─────────────────────────── */}
+        <div className="flex items-center gap-4">
+          {/* Real Lab Iconics logo */}
           <motion.div
-            whileHover={{ scale: 1.05, rotate: 2 }}
-            className="flex items-center"
+            whileHover={{ scale: 1.04 }}
+            className="flex-shrink-0"
+            style={{ marginLeft: 0 }}
           >
-            {/* SVG Recreation of Lab Iconics Logo */}
-            <div className="flex items-center gap-2">
-              <div className="relative w-10 h-10 flex-shrink-0">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full drop-shadow-lg">
-                  {/* Top-left orange square */}
-                  <rect x="0" y="0" width="20" height="20" rx="3" fill="#F97316" />
-                  {/* Top-right green square */}
-                  <rect x="22" y="0" width="26" height="26" rx="3" fill="#22C55E" />
-                  {/* Bottom-left blue square */}
-                  <rect x="0" y="22" width="26" height="26" rx="3" fill="#3B82F6" />
-                  {/* Bottom-right teal square */}
-                  <rect x="28" y="28" width="20" height="20" rx="3" fill="#14B8A6" />
-                  {/* Center white L */}
-                  <text x="6" y="17" fill="white" fontSize="14" fontWeight="bold" fontFamily="Arial">L</text>
-                </svg>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-white font-bold text-lg leading-tight tracking-wide drop-shadow-md">
-                  LAB ICONICS
-                </span>
-                <span
-                  className="text-xs font-semibold tracking-widest leading-tight"
-                  style={{ color: 'rgba(255,255,255,0.75)' }}
-                >
-                  IPQC SYSTEM
-                </span>
-              </div>
-            </div>
+            <Image
+              src="/lab-iconics-logo.svg"
+              alt="Lab Iconics"
+              width={180}
+              height={40}
+              priority
+              style={{
+                height: 40,
+                width: 'auto',
+                maxHeight: 40,
+                objectFit: 'contain',
+                /* White-tint all paths for dark ribbon */
+                filter: 'brightness(0) invert(1)',
+              }}
+            />
           </motion.div>
 
           {/* Separator */}
-          <div className="w-px h-10 bg-white/20 mx-2 hidden md:block" />
+          <div className="w-px h-10 bg-white/25 hidden md:block" />
 
-          {/* App title */}
+          {/* Sub-title */}
           <div className="hidden md:block">
-            <p className="text-white/50 text-xs">In-Process Quality Control</p>
-            <p className="text-white font-semibold text-sm">Pharmaceutical Management System</p>
+            <p className="text-white/50 text-xs tracking-wide">In-Process Quality Control</p>
+            <p className="text-white font-semibold text-sm tracking-wide">
+              Pharmaceutical Management System
+            </p>
           </div>
         </div>
 
-        {/* Right: Actions */}
+        {/* ── Right: actions ────────────────────────────── */}
         <div className="flex items-center gap-2">
+
           {/* Search */}
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hidden sm:flex items-center justify-center"
-          >
-            <Search size={16} />
-          </motion.button>
+          <IconBtn title="Search"><Search size={16} /></IconBtn>
 
           {/* Notifications */}
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
-            className="relative p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all flex items-center justify-center"
+            className="relative p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all"
           >
             <Bell size={16} />
             <span className="absolute top-1 right-1 w-2 h-2 bg-red-400 rounded-full animate-pulse" />
           </motion.button>
 
-          {/* Color Palette */}
+          {/* Theme switcher */}
           <div className="relative">
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => setShowColorPicker(!showColorPicker)}
-              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all flex items-center gap-1"
+              onClick={() => { setShowColorPicker(v => !v); setShowUserMenu(false); }}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all"
             >
-              <Palette size={16} />
+              <Palette size={15} />
               <span className="hidden sm:inline text-xs font-medium">{themeConfig.label}</span>
             </motion.button>
 
             <AnimatePresence>
               {showColorPicker && (
                 <motion.div
-                  initial={{ opacity: 0, y: -10, scale: 0.9 }}
+                  initial={{ opacity: 0, y: -8, scale: 0.92 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.9 }}
-                  className="absolute right-0 top-12 z-50 bg-white rounded-2xl p-4 shadow-2xl border border-gray-100 min-w-[200px]"
+                  exit={{ opacity: 0, y: -8, scale: 0.92 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute right-0 top-12 z-50 rounded-2xl p-4 shadow-2xl min-w-[210px]"
+                  style={{
+                    background: 'rgba(15,12,35,0.97)',
+                    border: '1px solid rgba(167,139,250,0.3)',
+                    backdropFilter: 'blur(20px)',
+                  }}
                 >
-                  <p className="text-xs font-bold text-gray-500 mb-3 uppercase tracking-widest">Choose Theme</p>
-                  <div className="flex gap-2 justify-center mb-3">
-                    {themeColors.map(({ key, color }) => (
+                  <p className="text-xs font-bold text-white/40 mb-3 uppercase tracking-widest">
+                    Choose Theme
+                  </p>
+                  <div className="space-y-1.5">
+                    {THEMES.map(({ key, color, label }) => (
                       <motion.button
                         key={key}
-                        whileHover={{ scale: 1.25 }}
-                        whileTap={{ scale: 0.95 }}
+                        whileHover={{ x: 4 }}
+                        whileTap={{ scale: 0.97 }}
                         onClick={() => { setTheme(key); setShowColorPicker(false); }}
-                        className={`color-switcher-btn ${theme === key ? 'active' : ''}`}
-                        style={{ background: color }}
-                        title={themeConfigs[key].label}
-                      />
+                        className="w-full flex items-center gap-3 px-3 py-2 rounded-xl transition-all"
+                        style={{
+                          background: theme === key
+                            ? `${color}25`
+                            : 'transparent',
+                          border: theme === key
+                            ? `1px solid ${color}60`
+                            : '1px solid transparent',
+                        }}
+                      >
+                        <div
+                          className="w-5 h-5 rounded-full flex-shrink-0"
+                          style={{
+                            background: color,
+                            boxShadow: theme === key ? `0 0 10px ${color}` : 'none',
+                          }}
+                        />
+                        <span
+                          className="text-sm font-medium"
+                          style={{ color: theme === key ? color : 'rgba(255,255,255,0.7)' }}
+                        >
+                          {label}
+                        </span>
+                        {theme === key && (
+                          <span className="ml-auto text-xs" style={{ color }}>✓</span>
+                        )}
+                      </motion.button>
                     ))}
                   </div>
-                  <p className="text-center text-xs text-gray-400">
-                    Selected: <span className="font-semibold" style={{ color: themeConfig.primary }}>{themeConfig.label}</span>
-                  </p>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
           {/* Settings */}
-          <motion.button
-            whileHover={{ scale: 1.1, rotate: 45 }}
-            whileTap={{ scale: 0.95 }}
-            className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hidden sm:flex items-center justify-center"
-          >
+          <IconBtn title="Settings">
             <Settings size={16} />
-          </motion.button>
+          </IconBtn>
 
-          {/* User Profile */}
+          {/* User profile */}
           <div className="relative">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => setShowUserMenu(!showUserMenu)}
+              onClick={() => { setShowUserMenu(v => !v); setShowColorPicker(false); }}
               className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition-all"
             >
               <div className="w-7 h-7 rounded-full bg-white/30 flex items-center justify-center text-sm font-bold">
@@ -161,20 +174,29 @@ export function Ribbon() {
                 <p className="text-xs font-semibold leading-tight">Admin User</p>
                 <p className="text-xs opacity-60 leading-tight">Supervisor</p>
               </div>
-              <ChevronDown size={14} className={`transition-transform ${showUserMenu ? 'rotate-180' : ''}`} />
+              <ChevronDown
+                size={13}
+                className={`transition-transform duration-200 ${showUserMenu ? 'rotate-180' : ''}`}
+              />
             </motion.button>
 
             <AnimatePresence>
               {showUserMenu && (
                 <motion.div
-                  initial={{ opacity: 0, y: -10, scale: 0.9 }}
+                  initial={{ opacity: 0, y: -8, scale: 0.92 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.9 }}
-                  className="absolute right-0 top-12 z-50 bg-white rounded-2xl p-2 shadow-2xl border border-gray-100 min-w-[180px]"
+                  exit={{ opacity: 0, y: -8, scale: 0.92 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute right-0 top-12 z-50 rounded-2xl p-2 shadow-2xl min-w-[190px]"
+                  style={{
+                    background: 'rgba(15,12,35,0.97)',
+                    border: '1px solid rgba(167,139,250,0.25)',
+                    backdropFilter: 'blur(20px)',
+                  }}
                 >
-                  <div className="px-3 py-2 border-b border-gray-100 mb-1">
-                    <p className="text-sm font-bold text-gray-800">Admin User</p>
-                    <p className="text-xs text-gray-500">admin@labiconics.com</p>
+                  <div className="px-3 py-2 border-b border-white/10 mb-1">
+                    <p className="text-sm font-bold text-white">Admin User</p>
+                    <p className="text-xs text-white/40">admin@labiconics.com</p>
                   </div>
                   {[
                     { icon: User, label: 'Profile' },
@@ -183,9 +205,9 @@ export function Ribbon() {
                   ].map(({ icon: Icon, label }) => (
                     <button
                       key={label}
-                      className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-50 text-gray-700 text-sm transition-all"
+                      className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 text-sm transition-all"
                     >
-                      <Icon size={15} />
+                      <Icon size={14} />
                       {label}
                     </button>
                   ))}
@@ -196,7 +218,7 @@ export function Ribbon() {
         </div>
       </div>
 
-      {/* Close overlays on outside click */}
+      {/* Outside-click dismissal */}
       {(showColorPicker || showUserMenu) && (
         <div
           className="fixed inset-0 z-40"
@@ -204,5 +226,19 @@ export function Ribbon() {
         />
       )}
     </div>
+  );
+}
+
+/* ── Shared small icon button ─── */
+function IconBtn({ children, title }: { children: React.ReactNode; title?: string }) {
+  return (
+    <motion.button
+      whileHover={{ scale: 1.1 }}
+      whileTap={{ scale: 0.95 }}
+      title={title}
+      className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hidden sm:flex items-center justify-center"
+    >
+      {children}
+    </motion.button>
   );
 }
