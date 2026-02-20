@@ -857,7 +857,7 @@ export function Platform3D() {
           onCreated={({ gl }) => {
             gl.setClearColor(new THREE.Color('#0a0818'));
             gl.shadowMap.enabled = true;
-            gl.shadowMap.type = THREE.PCFSoftShadowMap;
+            gl.shadowMap.type = THREE.PCFShadowMap;
           }}
         >
           <Suspense fallback={null}>
